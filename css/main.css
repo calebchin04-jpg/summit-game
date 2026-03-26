@@ -1,0 +1,336 @@
+/* ============================================================
+   SUMMIT — Global Styles, CSS Variables, Reset
+   ============================================================ */
+
+/* --- Color Palette --- */
+:root {
+  /* Core backgrounds — void-like depth */
+  --color-background: #060810;
+  --color-surface: #0d1220;
+  --color-surface-elevated: #111827;
+  --color-surface-hover: #16202f;
+  --color-surface-glass: rgba(13, 18, 32, 0.72);
+
+  /* Borders — very subtle, almost invisible */
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-subtle: rgba(255, 255, 255, 0.035);
+  --color-border-medium: rgba(255, 255, 255, 0.1);
+
+  /* Text */
+  --color-text: #e8edf5;
+  --color-text-secondary: #8a98b4;
+  --color-text-muted: #4a566e;
+  --color-text-inverse: #060810;
+
+  /* Semantic */
+  --color-positive: #22c55e;
+  --color-positive-dim: rgba(34, 197, 94, 0.12);
+  --color-negative: #ef4444;
+  --color-negative-dim: rgba(239, 68, 68, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-dim: rgba(245, 158, 11, 0.12);
+
+  /* Game-specific */
+  --color-alliance: #3b82f6;
+  --color-alliance-dim: rgba(59, 130, 246, 0.12);
+  --color-alliance-glow: rgba(59, 130, 246, 0.25);
+  --color-sanctions: #a855f7;
+  --color-sanctions-dim: rgba(168, 85, 247, 0.12);
+
+  /* Warm identity accent — parchment gold */
+  --color-gold: #d4a84b;
+  --color-gold-dim: rgba(212, 168, 75, 0.12);
+  --color-gold-bright: #e2c282;
+
+  /* Typography */
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-data: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 4rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.7);
+  --shadow-glow-positive: 0 0 24px rgba(34, 197, 94, 0.3), 0 0 48px rgba(34, 197, 94, 0.1);
+  --shadow-glow-negative: 0 0 24px rgba(239, 68, 68, 0.3), 0 0 48px rgba(239, 68, 68, 0.1);
+  --shadow-glow-alliance: 0 0 24px rgba(59, 130, 246, 0.3), 0 0 48px rgba(59, 130, 246, 0.1);
+  --shadow-glow-gold: 0 0 24px rgba(212, 168, 75, 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-tooltip: 400;
+
+  /* Noise grain — subtle texture over flat surfaces */
+  --noise-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Subtle ambient radial — the "room" */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59, 130, 246, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(168, 85, 247, 0.04) 0%, transparent 60%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+
+a {
+  color: var(--color-alliance);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+input, select, textarea {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-alliance);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --- Utility Classes --- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-data {
+  font-family: var(--font-data);
+}
+
+.text-positive { color: var(--color-positive); }
+.text-negative { color: var(--color-negative); }
+.text-warning  { color: var(--color-warning); }
+.text-alliance { color: var(--color-alliance); }
+.text-sanctions { color: var(--color-sanctions); }
+.text-muted    { color: var(--color-text-muted); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-gold     { color: var(--color-gold-bright); }
+
+/* Soft grouping surface — uses spacing+bg instead of borders */
+.surface {
+  background-color: rgba(255, 255, 255, 0.025);
+  border-radius: var(--radius-lg);
+}
+
+/* Slightly elevated — for cards/panels that need more presence */
+.surface-elevated {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Glass panels — backdrop blur for overlays */
+.surface-glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* --- Selection --- */
+::selection {
+  background-color: rgba(59, 130, 246, 0.35);
+  color: var(--color-text);
+}
+
+/* --- App Container --- */
+#app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============================================================
+   Stat Flash Classes — toggled by JS on value changes
+   ============================================================ */
+
+/* Applied to a stat value/bar when it increases */
+.stat-flash-up {
+  animation: statFlashUp 900ms ease forwards;
+}
+
+/* Applied to a stat value/bar when it decreases */
+.stat-flash-down {
+  animation: statFlashDown 900ms ease forwards;
+}
+
+/* ============================================================
+   Event Trigger Banner
+   ============================================================ */
+
+.event-trigger-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background: linear-gradient(135deg, rgba(26, 20, 10, 0.95) 0%, rgba(28, 21, 5, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 32px rgba(245, 158, 11, 0.15);
+  transform: translateY(-100%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+
+.event-trigger-banner--visible {
+  transform: translateY(0);
+}
+
+.event-trigger-banner__icon {
+  font-size: var(--text-xl);
+  flex-shrink: 0;
+  margin-top: 1px;
+  filter: drop-shadow(0 0 8px #f59e0b);
+}
+
+.event-trigger-banner__text {
+  flex: 1;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: #fde68a;
+  font-weight: 500;
+}
+
+.event-trigger-banner__close {
+  flex-shrink: 0;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+  line-height: 1;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.event-trigger-banner__close:hover {
+  color: var(--color-text);
+}

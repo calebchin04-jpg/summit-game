@@ -1,0 +1,628 @@
+/* ============================================================
+   SUMMIT — Results / Game Over Styles
+   Four-phase reveal: World, Leaderboard, Awards, Report Card
+   ============================================================ */
+
+/* --- Phase Container --- */
+.results {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--color-background);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(212, 168, 75, 0.04) 0%, transparent 60%);
+}
+
+.results__phase {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-xl);
+  position: relative;
+}
+
+.results__phase--active {
+  display: flex;
+  animation: screenFadeIn 600ms ease forwards;
+}
+
+/* --- Spotlight / Vignette Overlay --- */
+.results::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    transparent 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.results__phase--active {
+  z-index: 2;
+}
+
+/* --- Gold Accent Palette --- */
+:root {
+  --color-gold: #fbbf24;
+  --color-gold-bright: #fcd34d;
+  --color-gold-dim: rgba(251, 191, 36, 0.15);
+  --color-silver: #cbd5e1;
+  --color-bronze: #d97706;
+}
+
+/* ============================================================
+   PHASE 1 — "The World We Built"
+   ============================================================ */
+
+.world-phase__title {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-gold-bright);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  text-shadow: 0 0 40px rgba(212, 168, 75, 0.25);
+}
+
+.world-phase__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: 960px;
+  margin-bottom: var(--space-2xl);
+}
+
+.world-phase__chart-card {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.world-phase__chart-card h3 {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-md);
+}
+
+.world-phase__chart-card canvas {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+
+.world-phase__big-number {
+  font-family: var(--font-data);
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin-bottom: var(--space-md);
+  transition: color var(--transition-base);
+}
+
+.world-phase__big-number--positive { color: var(--color-positive); }
+.world-phase__big-number--negative { color: var(--color-negative); }
+
+.world-phase__verdict {
+  font-size: var(--text-xl);
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+.world-phase__verdict em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   PHASE 2 — "The Leaderboard"
+   ============================================================ */
+
+.leaderboard-phase__title {
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-gold);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  text-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
+}
+
+.leaderboard__list {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.leaderboard__card {
+  display: grid;
+  grid-template-columns: 48px 40px 1fr auto auto;
+  align-items: center;
+  gap: var(--space-md);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 400ms ease;
+}
+
+.leaderboard__card--revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.leaderboard__card--rank-1 {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.25), inset 0 0 0 1px var(--color-gold);
+}
+
+.leaderboard__card--rank-2 {
+  border-color: var(--color-silver);
+  box-shadow: 0 0 16px rgba(203, 213, 225, 0.2);
+}
+
+.leaderboard__card--rank-3 {
+  border-color: var(--color-bronze);
+  box-shadow: 0 0 16px rgba(217, 119, 6, 0.2);
+}
+
+.leaderboard__rank {
+  font-family: var(--font-data);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.leaderboard__card--rank-1 .leaderboard__rank { color: var(--color-gold); }
+.leaderboard__card--rank-2 .leaderboard__rank { color: var(--color-silver); }
+.leaderboard__card--rank-3 .leaderboard__rank { color: var(--color-bronze); }
+
+.leaderboard__flag {
+  font-size: var(--text-2xl);
+  text-align: center;
+}
+
+.leaderboard__name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.leaderboard__score {
+  font-family: var(--font-data);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-gold-bright);
+  text-align: right;
+  min-width: 60px;
+}
+
+.leaderboard__stat {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: right;
+  min-width: 100px;
+}
+
+/* Crown for #1 */
+.leaderboard__card--rank-1::after {
+  content: '\uD83D\uDC51';
+  position: absolute;
+  top: -16px;
+  right: var(--space-lg);
+  font-size: 2rem;
+  animation: crownBounce 600ms ease both;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+}
+
+.leaderboard__card {
+  position: relative;
+}
+
+@keyframes crownBounce {
+  0%   { transform: translateY(-20px) scale(0); opacity: 0; }
+  60%  { transform: translateY(4px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   PHASE 3 — "The Awards Ceremony"
+   ============================================================ */
+
+.awards-phase__title {
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-gold);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  text-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
+}
+
+.awards__list {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.award__card {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-xl);
+  opacity: 0;
+  transform: scale(0.9) translateY(12px);
+  transition: all 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.award__card--revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.award__emoji {
+  font-size: 3rem;
+  margin-bottom: var(--space-sm);
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.4));
+}
+
+.award__title-name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-gold-bright);
+  margin-bottom: var(--space-xs);
+}
+
+.award__recipient {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.award__quip {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   PHASE 4 — "Your Report Card"
+   ============================================================ */
+
+.report-phase {
+  min-height: 100vh;
+  padding-bottom: var(--space-3xl);
+  justify-content: flex-start;
+  padding-top: var(--space-2xl);
+}
+
+.report-phase__title {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-gold);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.report__container {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Sections */
+.report__section {
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  backdrop-filter: blur(8px);
+}
+
+.report__section-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Timeline */
+.report__timeline {
+  position: relative;
+  padding-left: var(--space-xl);
+}
+
+.report__timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: var(--space-lg);
+  padding-left: var(--space-md);
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-xl) + 4px);
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-alliance);
+  border: 2px solid var(--color-background);
+}
+
+.timeline__round {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+
+.timeline__action {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.timeline__outcome {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+}
+
+/* Key Decisions */
+.report__decisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.decision__card {
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.decision__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.decision__text {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.decision__analysis {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Relationship Matrix */
+.report__matrix {
+  overflow-x: auto;
+}
+
+.matrix__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.matrix__table th,
+.matrix__table td {
+  padding: var(--space-sm);
+  text-align: center;
+  border: 1px solid var(--color-border-subtle);
+  min-width: 64px;
+}
+
+.matrix__table th {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: var(--text-xs);
+}
+
+.matrix__cell--trust {
+  background: var(--color-positive-dim);
+  color: var(--color-positive);
+}
+
+.matrix__cell--neutral {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.matrix__cell--hostile {
+  background: var(--color-negative-dim);
+  color: var(--color-negative);
+}
+
+.matrix__cell--self {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
+}
+
+/* IB Economics Concepts Checklist */
+.report__concepts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.concept__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+.concept__item--demonstrated {
+  color: var(--color-positive);
+  background: var(--color-positive-dim);
+}
+
+.concept__check {
+  font-size: var(--text-base);
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+/* Buttons */
+.report__actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.btn--results {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 600;
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.btn--play-again {
+  background: var(--color-gold);
+  color: var(--color-text-inverse);
+}
+
+.btn--play-again:hover {
+  background: var(--color-gold-bright);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.btn--share {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn--share:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-gold);
+}
+
+/* ============================================================
+   Confetti Canvas
+   ============================================================ */
+
+.results__confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ============================================================
+   Animated Counter
+   ============================================================ */
+
+.animated-counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Chart Drawing Animations (SVG line reveal)
+   ============================================================ */
+
+.chart-line {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: chartDraw 2s ease forwards;
+}
+
+@keyframes chartDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .world-phase__charts {
+    grid-template-columns: 1fr;
+  }
+
+  .world-phase__big-number {
+    font-size: 3rem;
+  }
+
+  .leaderboard__card {
+    grid-template-columns: 36px 32px 1fr auto;
+  }
+
+  .leaderboard__stat {
+    display: none;
+  }
+
+  .report__concepts {
+    grid-template-columns: 1fr;
+  }
+
+  .results__phase {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

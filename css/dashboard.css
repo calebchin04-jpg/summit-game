@@ -1,0 +1,666 @@
+/* ============================================================
+   SUMMIT — Dashboard
+   Glass topbar overlay, organic nation cards, borderless depth.
+   ============================================================ */
+
+/* ======================== LAYOUT ======================== */
+
+.dash {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ======================== TOP BAR — glass overlay ======================== */
+
+.dash-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-sm) var(--space-xl);
+  /* Transparent glass — the map bleeds through */
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 16, 0.85) 0%,
+    rgba(6, 8, 16, 0.6) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  /* No border — use shadow for depth */
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 24px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  z-index: var(--z-overlay);
+  min-height: 54px;
+}
+
+.dash-topbar__left,
+.dash-topbar__center,
+.dash-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.dash-topbar__left {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.dash-topbar__center {
+  flex: 0 1 auto;
+}
+
+.dash-topbar__right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* SUMMIT wordmark in topbar */
+.dash-topbar__wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-gold-bright);
+  opacity: 0.7;
+}
+
+.dash-topbar__round {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  font-family: var(--font-data);
+}
+
+.dash-topbar__phase {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Global GDP */
+
+.dash-topbar__gdp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dash-topbar__gdp-label {
+  font-family: var(--font-data);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dash-topbar__gdp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dash-topbar__gdp-value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-family: var(--font-data);
+}
+
+.dash-topbar__gdp-change {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-family: var(--font-data);
+}
+
+.dash-topbar__gdp-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.dash-topbar__gdp-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow), background-color var(--transition-base);
+}
+
+/* Timer */
+
+.dash-topbar__timer {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.06em;
+  min-width: 70px;
+  text-align: right;
+  font-family: var(--font-data);
+}
+
+.dash-topbar__timer--idle {
+  color: var(--color-text-muted);
+}
+
+/* ======================== MAP SECTION (65%) ======================== */
+
+.dash-map-section {
+  flex: 65;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-map-container {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG map */
+.summit-map__svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Nodes */
+.summit-map__node {
+  transition: opacity var(--transition-base);
+}
+
+.summit-map__node-circle {
+  transition: r var(--transition-slow), stroke-width var(--transition-fast);
+}
+
+.summit-map__node:hover .summit-map__node-circle {
+  stroke-width: 3.5;
+}
+
+.summit-map__node:hover .summit-map__node-ring {
+  opacity: 0.5;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.summit-map__node-flag,
+.summit-map__node-name,
+.summit-map__node-gdp {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Routes */
+.summit-map__route {
+  transition: opacity var(--transition-base), stroke-width var(--transition-slow);
+}
+
+.summit-map__barrier-icon {
+  pointer-events: none;
+}
+
+/* Bloc borders */
+.summit-map__bloc-border {
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* Tooltip */
+.summit-map__tooltip {
+  pointer-events: none;
+  animation: scaleIn 150ms ease forwards;
+}
+
+.summit-map__popup {
+  pointer-events: auto;
+}
+
+/* ======================== CARDS SECTION (35%) ======================== */
+
+.dash-cards-section {
+  flex: 35;
+  min-height: 0;
+  /* Fade from transparent → surface with no hard border */
+  background: linear-gradient(
+    0deg,
+    rgba(13, 18, 32, 0.98) 0%,
+    rgba(13, 18, 32, 0.92) 60%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-cards-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Divider — typography-driven, no box */
+.dash-cards-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+.dash-cards-divider::before,
+.dash-cards-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-subtle), transparent);
+}
+
+.dash-cards-divider__text {
+  font-family: var(--font-data);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* Others container */
+.dash-cards-others {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ======================== STAT CARDS ======================== */
+
+/* -- Shared card base — no default border -- */
+.dash-card {
+  border-radius: var(--radius-lg);
+  transition: background-color var(--transition-fast);
+}
+
+/* -- Expanded card (your nation) -- */
+.dash-card--expanded {
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(59, 130, 246, 0.06);
+  /* Accent left border as identity stripe */
+  border-left: 2px solid rgba(59, 130, 246, 0.4);
+  padding-left: calc(var(--space-lg) - 2px);
+}
+
+.dash-card--other-expanded {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid rgba(255, 255, 255, 0.08);
+  padding-left: calc(var(--space-lg) - 2px);
+}
+
+.dash-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.dash-card__flag {
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.dash-card__name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dash-card__badge {
+  font-family: var(--font-data);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-alliance);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-alliance-dim);
+}
+
+.dash-card__collapse-btn {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.dash-card__collapse-btn:hover {
+  color: var(--color-text);
+}
+
+/* Stats — flex wrap, not rigid grid */
+.dash-card__stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.dash-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 90px;
+}
+
+.dash-card__stat-label {
+  font-family: var(--font-data);
+  font-size: 9px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dash-card__stat-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dash-card__stat-value {
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dash-card__stat-arrow {
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* Change-indicator colors */
+.dash-stat-up {
+  color: var(--color-positive) !important;
+}
+
+.dash-stat-down {
+  color: var(--color-negative) !important;
+}
+
+.dash-stat-flat {
+  color: var(--color-text-muted) !important;
+}
+
+/* Approval row */
+.dash-card__approval-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.dash-card__approval-label {
+  font-family: var(--font-data);
+  font-size: 9px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.dash-card__approval-value {
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 36px;
+}
+
+/* Approval bar — tall, no container border */
+.dash-approval-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  min-width: 40px;
+  max-width: 140px;
+}
+
+.dash-approval-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow), background-color var(--transition-base);
+}
+
+/* Policies list */
+.dash-card__lists {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  padding-top: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.dash-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.dash-card__list-title {
+  font-family: var(--font-data);
+  font-size: 9px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.dash-card__tag {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.dash-card__tag--policy {
+  color: var(--color-alliance);
+  background: var(--color-alliance-dim);
+}
+
+.dash-card__tag--effect {
+  color: var(--color-warning);
+  background: var(--color-warning-dim);
+}
+
+/* -- Compact card (other nations) --
+   Left stripe appears on hover; no border in rest state */
+.dash-card--compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.5rem var(--space-md);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: background-color var(--transition-fast);
+  border-radius: var(--radius-md);
+}
+
+.dash-card--compact::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-alliance);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.dash-card--compact:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dash-card--compact:hover::before {
+  opacity: 1;
+}
+
+.dash-card--compact .dash-card__flag {
+  font-size: var(--text-base);
+}
+
+.dash-card--compact .dash-card__name {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  min-width: 120px;
+}
+
+.dash-card__gdp-compact {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  min-width: 110px;
+}
+
+.dash-card__tb-compact {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  min-width: 70px;
+}
+
+.dash-card__policy-count {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.dash-card--compact .dash-approval-bar {
+  max-width: 60px;
+  height: 3px;
+}
+
+/* ======================== SPARKLINE ======================== */
+
+.dash-sparkline-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.dash-sparkline {
+  display: block;
+}
+
+/* ======================== RESPONSIVE ======================== */
+
+@media (max-width: 1279px) {
+  .dash-topbar {
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .dash-topbar__gdp-bar {
+    width: 70px;
+  }
+
+  .dash-card__stats-grid {
+    gap: var(--space-sm) var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .dash {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .dash-topbar {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .dash-topbar__center {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dash-map-section {
+    flex: none;
+    height: 45vh;
+    min-height: 280px;
+    padding: var(--space-sm);
+  }
+
+  .dash-cards-section {
+    flex: none;
+    max-height: 50vh;
+  }
+
+  .dash-cards-scroll {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .dash-card--compact .dash-card__name {
+    min-width: 80px;
+  }
+
+  .dash-card__tb-compact {
+    display: none;
+  }
+}
+
+/* ======================== ENTRY ANIMATIONS ======================== */
+
+.dash-card--expanded {
+  animation: cardReveal var(--transition-slow) ease both;
+}
+
+.dash-card--other-expanded {
+  animation: scaleIn 200ms ease both;
+}
+
+/* Stagger compact cards */
+.dash-cards-others .dash-card:nth-child(1)  { animation: slideInUp 300ms ease both; animation-delay: 0ms; }
+.dash-cards-others .dash-card:nth-child(2)  { animation: slideInUp 300ms ease both; animation-delay: 30ms; }
+.dash-cards-others .dash-card:nth-child(3)  { animation: slideInUp 300ms ease both; animation-delay: 60ms; }
+.dash-cards-others .dash-card:nth-child(4)  { animation: slideInUp 300ms ease both; animation-delay: 90ms; }
+.dash-cards-others .dash-card:nth-child(5)  { animation: slideInUp 300ms ease both; animation-delay: 120ms; }
+.dash-cards-others .dash-card:nth-child(6)  { animation: slideInUp 300ms ease both; animation-delay: 150ms; }
+.dash-cards-others .dash-card:nth-child(7)  { animation: slideInUp 300ms ease both; animation-delay: 180ms; }
+.dash-cards-others .dash-card:nth-child(8)  { animation: slideInUp 300ms ease both; animation-delay: 210ms; }
+.dash-cards-others .dash-card:nth-child(9)  { animation: slideInUp 300ms ease both; animation-delay: 240ms; }
+.dash-cards-others .dash-card:nth-child(10) { animation: slideInUp 300ms ease both; animation-delay: 270ms; }
